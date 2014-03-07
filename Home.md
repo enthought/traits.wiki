@@ -1,3 +1,3 @@
 Welcome to the traits wiki!
 
-Documentations is [available here](http://docs.enthought.com/traits/).
+Documentation is [available here](http://docs.enthought.com/traits/).
