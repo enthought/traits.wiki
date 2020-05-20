@@ -24,7 +24,7 @@
   The HTML pages are in build/html.
   ```
 
-* Test the built documentation locally. If you try to view the files directly in a browser (with the `file://` protocol), you may run into CSRF warnings. Instead, you can set up a local server:
+* Test the built documentation locally. If you try to view the files directly in a browser (with the `file://` protocol), you may run into CORS policy warnings when searching. For example, under Chrome, I see warnings with a message resembling "Cross origin requests are only supported for protocol schemes: http, data, chrome, chrome-extension, https.". Instead, you can set up a local server:
 
   ```
   traits$ cd docs/build/html/
