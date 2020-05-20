@@ -28,14 +28,48 @@
 
   ```
   traits$ cd docs/build/html/
-  traits$ python -m http.server
+  html$ python -m http.server
   Serving HTTP on :: port 8000 (http://[::]:8000/) ...
   ```
   Now navigate to `http://localhost:8000/` in a browser window to browse the documentation. If you can, it's worth turning on JavaScript console warnings while you browse. Once you're happy, do a Ctrl-C to quit the server process.
   ```
   ^C
   Keyboard interrupt received, exiting.
-  mirzakhani:html mdickinson$ cd ../../..
+  html$ cd ../../..
   ```
+
+* Check out the `gh-pages` branch, and create a new branch for the documentation updates. Note that this will bring in the built documentation as uncommitted changes.
+  ```
+  traits$ git checkout gh-pages
+  traits$ git checkout -b gh-pages-update
+  ```
+  A `git` status should now show the `docs` directory containing the new documentation.
+  ```
+  traits$ git status
+  On branch gh-pages-update
+  Untracked files:
+    (use "git add <file>..." to include in what will be committed)
+  	docs/
+
+  nothing added to commit but untracked files present (use "git add" to track)
+  ```
+
+* For a new feature release, move the existing documentation for the old release into a subdirectory (e.g., `5.2.0`). For a minor documentation update, delete the existing files in the top-level directory (but not `docs`, and not directories corresponding to older releases):
+  ```
+  traits$ rm *
+  traits$ rm -r traits_api_reference traits_user_manual _*
+  ```
+
+* Move the newly-built documentation from `docs` to the top level of the repository:
+  ```
+  traits$ mv -i docs/build/html/* .
+  traits$ rm -r docs/
+  ```
+
+* Commit the changes, and make a pull request; be sure to specify `gh-pages` as the target branch for that pull request.
+  
+  
+
+  
 
   
