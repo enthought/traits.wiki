@@ -15,7 +15,7 @@ The aim of this section is to get the codebase to a releasable state.
 
 - Review bugfix PRs to the master branch since the last release and decide which bugfixes should be backported to the release branch. (Note: since this is a bugfix release, _only_ bugfixes should be backported, but that doesn't necessarily mean that _every_ bugfix should be backported: some fixes may have a combination of high risk and low benefit, and be better left to the next feature release.)
 - Review recently-opened issues of type "bug" to see if there's anything urgent enough that it should be fixed, and the fix included in this release.
-- Fix the identified issues in the master branch. (It's helpful to also label the issues with the appropriate backport label.)
+- Fix the identified issues in the master branch. (It's helpful to also label the PRs for those fixes with the appropriate backport label.)
 - Create a branch from `release/traits-6.1.x` for holding backports; for the purposes of this document, let's assume that you called it `pr-backports`.
 - Cherry-pick the relevant master-branch commits back to the `pr-backports` branch. Note that since we're using squash-and-merge, each PR is represented by a single commit in the master branch. To avoid unnecessarily pain with conflicts, cherry-pick the commits in the order that they were merged into the master branch. Hints: use `git cherry-pick -x` to include a reference to the original commit. Remove any "backport-to-6.1" labels as you go.
 - In the `pr-backports` branch, update the changelog for the backported PRs. Make sure to include a release date! (We'll pull the changelog changes back into the master branch later.)
