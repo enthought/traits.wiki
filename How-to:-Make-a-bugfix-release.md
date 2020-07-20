@@ -1,0 +1,33 @@
+This page outlines the procedure for making a bugfix Traits release (for example, releasing Traits 6.1.1).
+
+## Notes
+
+1. This differs in some details from the official ETS release guidelines.
+2. We consistently use squash-and-merge when merging Traits PRs. All references to merging PRs below assume squash-and-merge.
+
+## Assumptions
+
+- We assume that a release branch named something like `release/traits-6.1.x` already exists, and that on the head of that branch the value `IS_RELEASED` in the `setup.py` file is set to `False`.
+
+## Release preparation
+
+The aim of this section is to get the codebase to a releasable state.
+
+- Review bugfix PRs to the master branch since the last release and decide which bugfixes should be backported to the release branch. (Note: since this is a bugfix release, _only_ bugfixes should be backported, but that doesn't necessarily mean that _every_ bugfix should be backported: some fixes may have a combination of high risk and low benefit, and be better left to the next feature release.)
+- Review recently-opened issues of type "bug" to see if there's anything urgent enough that it should be fixed, and the fix included in this release.
+- Fix the identified issues in the master branch. (It's helpful to also label the issues with the appropriate backport label.)
+- Create a branch from `release/traits-6.1.x` for holding backports; for the purposes of this document, let's assume that you called it `pr-backports`.
+- Cherry-pick the relevant master-branch commits back to the `pr-backports` branch. Note that since we're using squash-and-merge, each PR is represented by a single commit in the master branch. To avoid unnecessarily pain with conflicts, cherry-pick the commits in the order that they were merged into the master branch. Hints: use `git cherry-pick -x` to include a reference to the original commit. Remove any "backport-to-6.1" labels as you go.
+- In the `pr-backports` branch, update the changelog for the backported PRs. Make sure to include a release date! (We'll pull the changelog changes back into the master branch later.)
+- Make a PR for `pr-backports` against the `release/traits-6.1.x` branch. Wait for CI and code review, then merge.
+
+The last four steps above may occur several times - it's fine to backport just a few PRs at a time.
+
+## Make the release
+
+- Run the test suite.
+- Double check that relevant PRs have been backported and all relevant issues solved. If not, go back to the previous section.
+- Double check that the changelog is complete; if not, make a PR against the release branch to fix (wait for CI + code review, merge).
+- Double check that the release date is correct; if not, make a PR against the release branch to fix (wait for CI + code review, merge).
+- Run the tests one more time. Run the test suites of other relevant projects.
+- Once you're sure you're ready to go, make the release: <TBD>
