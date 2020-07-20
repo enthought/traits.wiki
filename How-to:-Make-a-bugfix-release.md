@@ -44,7 +44,7 @@ Now you're ready to make the release.
 - DO NOT MERGE THE PR!
 - Tag the single commit of the PR branch as `6.1.1`, making sure to use an _annotated_ tag. Double check the tag commit is the correct one. Push the tag.
 - STILL DO NOT MERGE THE PR!
-- DELETE THE PR BRANCH! 
+- DELETE THE PR BRANCH WITHOUT MERGING IT! 
 
 ## Bump version on release branch.
 
@@ -56,4 +56,9 @@ Note that there's a possible race condition in the last two sections: if someone
 
 ## Post-release steps
 
-TBD
+- If there were any documentation changes since the previous release, make a new documentation build PR against the `gh-pages` branch. Note that the new documentation should _replace_ the existing documentation: don't store the old documentation in a separate directory as you would for a new feature release. Wait for review and merge.
+- Make PyPI upload: from the tag, do `git clean -ffxd`, `python setup.py sdist`, `twine check dist/<...>.tar.gz`, `twine upload dist/<...>.tar.gz`.
+- Request buildsystem update.
+- Announce the release on all appropriate channels (including ets-users mailing list, Enthought portal).
+
+
