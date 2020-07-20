@@ -21,13 +21,36 @@ The aim of this section is to get the codebase to a releasable state.
 - In the `pr-backports` branch, update the changelog for the backported PRs. Make sure to include a release date! (We'll pull the changelog changes back into the master branch later.)
 - Make a PR for `pr-backports` against the `release/traits-6.1.x` branch. Wait for CI and code review, then merge.
 
-The last four steps above may occur several times - it's fine to backport just a few PRs at a time.
+The last four steps above may occur several times - it's fine to backport just a few PRs at a time, over a period of days or weeks.
 
-## Make the release
+## Make checks.
+
+At this point, you should be ready to make a release of the code in exactly its current state (modulo version number changes). Allocate yourself a decent amount of time to make checks:
 
 - Run the test suite.
 - Double check that relevant PRs have been backported and all relevant issues solved. If not, go back to the previous section.
 - Double check that the changelog is complete; if not, make a PR against the release branch to fix (wait for CI + code review, merge).
 - Double check that the release date is correct; if not, make a PR against the release branch to fix (wait for CI + code review, merge).
 - Run the tests one more time. Run the test suites of other relevant projects.
-- Once you're sure you're ready to go, make the release: <TBD>
+
+## Bump version and tag.
+
+Now you're ready to make the release.
+
+- Create a new branch `make-release` from the `release/6.1.x` branch (double check that you're on the HEAD of that branch first!)
+- On that branch, change the `IS_RELEASED` line in `setup.py` from `IS_RELEASED = False` to `IS_RELEASED = True`
+- Make a **draft** PR for that branch against `release/6.1.x`. We're not going to merge this PR!
+- Wait for CI to complete and get a review for that PR. (Yes, really!)
+- DO NOT MERGE THE PR!
+- Tag the single commit of the PR branch as `release/6.1.1`. Double check the tag commit is the correct one. Push the tag.
+- STILL DO NOT MERGE THE PR!
+- DELETE THE PR BRANCH! 
+
+## Bump version on release branch.
+
+- Make a branch `bump-version` from the `release/6.1.x` branch. Note that because you didn't merge the PR in the previous section, the HEAD of the release branch still has `IS_RELEASED=False`.
+- In the `bump-version` branch, bump the micro version, e.g., from `MICRO=1` to `MICRO=2`.
+- Make PR, wait for CI to complete, get review, merge.
+
+Note that there's a possible race condition in the last two sections: if you're worried about people committing to the release branch after you've tagged the release, but before you've bumped the version, you can bump the version _first_. You then just need to be careful to create the `make-release` branch from the commit immediately _preceding_ the version bump.
+
