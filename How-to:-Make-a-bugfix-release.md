@@ -39,18 +39,21 @@ Now you're ready to make the release.
 
 - Create a new branch `make-release` from the `release/6.1.x` branch (double check that you're on the HEAD of that branch first!)
 - On that branch, change the `IS_RELEASED` line in `setup.py` from `IS_RELEASED = False` to `IS_RELEASED = True`
-- Make a **draft** PR for that branch against `release/6.1.x`. We're not going to merge this PR!
+- Make a **Draft** PR for that branch against `release/6.1.x`. We're not going to merge this PR!
 - Wait for CI to complete and get a review for that PR. (Yes, really!)
 - DO NOT MERGE THE PR!
-- Tag the single commit of the PR branch as `release/6.1.1`. Double check the tag commit is the correct one. Push the tag.
+- Tag the single commit of the PR branch as `6.1.1`, making sure to use an _annotated_ tag. Double check the tag commit is the correct one. Push the tag.
 - STILL DO NOT MERGE THE PR!
 - DELETE THE PR BRANCH! 
 
 ## Bump version on release branch.
 
-- Make a branch `bump-version` from the `release/6.1.x` branch. Note that because you didn't merge the PR in the previous section, the HEAD of the release branch still has `IS_RELEASED=False`.
+- Make a branch `bump-version` from the `release/6.1.x` branch. Note that because you didn't merge the PR in the previous section (you _didn't_, did you? I told you not to!), the HEAD of the release branch still has `IS_RELEASED=False`.
 - In the `bump-version` branch, bump the micro version, e.g., from `MICRO=1` to `MICRO=2`.
 - Make PR, wait for CI to complete, get review, merge.
 
-Note that there's a possible race condition in the last two sections: if you're worried about people committing to the release branch after you've tagged the release, but before you've bumped the version, you can bump the version _first_. You then just need to be careful to create the `make-release` branch from the commit immediately _preceding_ the version bump.
+Note that there's a possible race condition in the last two sections: if someone merges a PR to the release branch _after_ you've tagged the `6.1.1` release but before you make the version bump, you'll end up with a commit where `setup.py` that has `MICRO=1` but whose content is not in the `6.1.1` release. If this possibility worries you, you can switch the sections above around and bump the version _first_. You then just need to be careful to create the `make-release` branch from the commit immediately _preceding_ the version bump.
 
+## Post-release steps
+
+TBD
