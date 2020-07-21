@@ -23,7 +23,7 @@ The aim of this section is to get the codebase to a releasable state.
 
 The last four steps above may occur several times - it's fine to backport just a few PRs at a time, over a period of days or weeks.
 
-## Make checks.
+## Make checks
 
 At this point, you should be ready to make a release of the code in exactly its current state (modulo version number changes). Allocate yourself a decent amount of time to make checks:
 
@@ -33,7 +33,7 @@ At this point, you should be ready to make a release of the code in exactly its 
 - Double check that the release date is correct; if not, make a PR against the release branch to fix (wait for CI + code review, merge).
 - Run the tests one more time. Run the test suites of other relevant projects.
 
-## Bump version and tag.
+## Bump version and tag
 
 Now you're ready to make the release.
 
@@ -46,7 +46,7 @@ Now you're ready to make the release.
 - STILL DO NOT MERGE THE PR!
 - DELETE THE PR BRANCH WITHOUT MERGING IT! 
 
-## Bump version on release branch.
+## Bump version on release branch
 
 - Make a branch `bump-version` from the `release/6.1.x` branch. Note that because you didn't merge the PR in the previous section (you _didn't_, did you? I told you not to!), the HEAD of the release branch still has `IS_RELEASED=False`.
 - In the `bump-version` branch, bump the micro version, e.g., from `MICRO=1` to `MICRO=2`. If you _did_ merge the PR in the previous section, then you'll also want to change `IS_RELEASED=True` to `IS_RELEASED=False`.
