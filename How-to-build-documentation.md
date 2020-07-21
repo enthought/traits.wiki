@@ -1,4 +1,4 @@
-# How to: build documentation for a new or existing release
+This pages describes the process for building documentation for a new or existing release.
 
 * Check out the tag or commit for the relevant release, and make sure your local clone is clean:
 
