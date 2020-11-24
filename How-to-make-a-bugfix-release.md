@@ -7,7 +7,7 @@ This page outlines the procedure for making a bugfix Traits release (for example
 
 ## Assumptions
 
-- We assume that a release branch named something like `release/traits-6.1.x` already exists, and that on the head of that branch the value `IS_RELEASED` in the `setup.py` file is set to `False`.
+- We assume that a release branch named something like `maint/traits-6.1.x` already exists, and that on the head of that branch the value `IS_RELEASED` in the `setup.py` file is set to `False`.
 
 ## Release preparation
 
@@ -16,10 +16,10 @@ The aim of this section is to get the codebase to a releasable state.
 - Review bugfix PRs to the master branch since the last release and decide which bugfixes should be backported to the release branch. (Note: since this is a bugfix release, _only_ bugfixes should be backported, but that doesn't necessarily mean that _every_ bugfix should be backported: some fixes may have a combination of high risk and low benefit, and be better left to the next feature release.)
 - Review recently-opened issues of type "bug" to see if there's anything urgent enough that it should be fixed, and the fix included in this release.
 - Fix the identified issues in the master branch. (It's helpful to also label the PRs for those fixes with the appropriate backport label.)
-- Create a branch from `release/traits-6.1.x` for holding backports; for the purposes of this document, let's assume that you called it `pr-backports`.
+- Create a branch from `maint/traits-6.1.x` for holding backports; for the purposes of this document, let's assume that you called it `pr-backports`.
 - Cherry-pick the relevant master-branch commits back to the `pr-backports` branch. Note that since we're using squash-and-merge, each PR is represented by a single commit in the master branch. To avoid unnecessarily pain with conflicts, cherry-pick the commits in the order that they were merged into the master branch. Hints: use `git cherry-pick -x` to include a reference to the original commit. Remove any "backport-to-6.1" labels as you go.
 - In the `pr-backports` branch, update the changelog for the backported PRs. Make sure to include a release date! (We'll pull the changelog changes back into the master branch later.)
-- Make a PR for `pr-backports` against the `release/traits-6.1.x` branch. Wait for CI and code review, then merge.
+- Make a PR for `pr-backports` against the `maint/traits-6.1.x` branch. Wait for CI and code review, then merge.
 
 The last four steps above may occur several times - it's fine to backport just a few PRs at a time, over a period of days or weeks.
 
@@ -37,9 +37,9 @@ At this point, you should be ready to make a release of the code in exactly its 
 
 Now you're ready to make the release.
 
-- Create a new branch `make-release` from the `release/6.1.x` branch (double check that you're on the HEAD of that branch first!)
+- Create a new branch `make-release` from the `maint/6.1.x` branch (double check that you're on the HEAD of that branch first!)
 - On that branch, change the `IS_RELEASED` line in `setup.py` from `IS_RELEASED = False` to `IS_RELEASED = True`
-- Make a **Draft** PR for that branch against `release/6.1.x`. We're not going to merge this PR!
+- Make a **Draft** PR for that branch against `maint/6.1.x`. We're not going to merge this PR!
 - Wait for CI to complete and get a review for that PR. (Yes, really!)
 - DO NOT MERGE THE PR!
 - Tag the single commit of the PR branch as `6.1.1`, making sure to use an _annotated_ tag. Double check the tag commit is the correct one. Push the tag.
@@ -48,7 +48,7 @@ Now you're ready to make the release.
 
 ## Bump version on release branch
 
-- Make a branch `bump-version` from the `release/6.1.x` branch. Note that because you didn't merge the PR in the previous section (you _didn't_, did you? I told you not to!), the HEAD of the release branch still has `IS_RELEASED=False`.
+- Make a branch `bump-version` from the `maint/6.1.x` branch. Note that because you didn't merge the PR in the previous section (you _didn't_, did you? I told you not to!), the HEAD of the release branch still has `IS_RELEASED=False`.
 - In the `bump-version` branch, bump the micro version, e.g., from `MICRO=1` to `MICRO=2`. If you _did_ merge the PR in the previous section, then you'll also want to change `IS_RELEASED=True` to `IS_RELEASED=False`.
 - Make PR, wait for CI to complete, wait for review, merge.
 
