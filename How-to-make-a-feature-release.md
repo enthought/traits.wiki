@@ -22,6 +22,8 @@ At this point, all the hard work should be done: the master branch should contai
 ## Release preparation
 
 - Double check that the changelog is up-to-date, possibly minus the correct release date.
-- Double check that you're on latest commit on master.
+- Double check that your local checkout is up-to-date with respect to the GitHub remote, and that you're on the latest commit on master.
 - Make a PR against the `master` branch to bump the version number in `setup.py` for continued development towards the next feature release. Note that `IS_RELEASED` will be `False` in the master branch, and it should stay `False`. Typically, only the value for `MINOR` will need to be changed. Merge that PR (after the usual review and approval).
-- From the commit immediately _preceding_ the version number bump in the PR in the previous step, create a new branch with name `maint/<major.minor>`. We'll use this branch for the release and subsequent bugfix releases. Note that any branch name starting with `maint/` automatically has branch protections applied, so all changes to the release branch will need to go through a PR.
+- From the commit immediately _preceding_ the version number bump in the PR in the previous step, create a new branch with name of the form `maint/<major.minor>`. We'll use this branch for the release and subsequent bugfix releases. Note that any branch name starting with `maint/` automatically has branch protections applied, so all changes to the release branch will need to go through a PR.
+
+- Check that the sdist and wheels for the release have been successfully uploaded to PyPI.
