@@ -54,7 +54,7 @@ This pages describes the process for building documentation for a new or existin
   nothing added to commit but untracked files present (use "git add" to track)
   ```
 
-* For a new feature release, move the existing documentation for the old release into a subdirectory (e.g., `5.2.0`). For a minor documentation update, delete the existing files in the top-level directory (but not `docs`, and not directories corresponding to older releases):
+* For a new feature release, move the existing documentation for the old release into a subdirectory with name `<major>.<minor>` (e.g., `5.2`). For a minor documentation update, delete the existing files in the top-level directory (but not `docs`, and not directories corresponding to older releases):
   ```
   traits$ rm *
   traits$ rm -r traits_api_reference traits_user_manual _*
