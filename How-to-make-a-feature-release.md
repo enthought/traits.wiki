@@ -12,6 +12,10 @@ This page outlines the procedure for making a feature release (for example, rele
 - Resolve those issues and PRs appropriately!
 - Make sure the changelog is up to date. It should include:
   - A release date!
+  - A detailed list of PR-by-PR changes: `git log` is a useful starting point. For example:
+    ```
+    $ git log 6.1.1..HEAD --pretty="* %s"
+    ```
   - A list of contributors: the `git shortlog` command is useful here. For example:
     ```
     $ git shortlog 6.1.1..HEAD -ns --group=author --group=trailer:co-authored-by
