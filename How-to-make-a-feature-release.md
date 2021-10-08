@@ -22,7 +22,7 @@ This page outlines the procedure for making a feature release (for example, rele
     ```
 - Be confident that:
   - All tests pass.
-  - The documentation build works.
+  - The documentation builds properly, and there aren't obvious issues with the documentation pages.
   - The ETS demo contributions work.
 
 At this point, all the hard work should be done: the main branch should contain all the content that's destined for the release.
