@@ -20,6 +20,10 @@ This page outlines the procedure for making a feature release (for example, rele
     ```
     $ git shortlog 6.1.1..HEAD -ns --group=author --group=trailer:co-authored-by
     ```
+- Be confident that:
+  - All tests pass.
+  - The documentation build works.
+  - The ETS demo contributions work.
 
 At this point, all the hard work should be done: the main branch should contain all the content that's destined for the release.
 
