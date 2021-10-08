@@ -52,7 +52,7 @@ The next set of steps is more or less mechanical.
   We won't actually merge this PR: we're just making it to get review from humans and from CI.
 
 - Once the CI has completed, the PR has been reviewed, and you're satisfied that everything else is ready for release, tag the final commit (usually the only commit) of the PR as `6.2.0`. Always use an *annotated* tag for this.
-- Push the tag to GitHub (`git push --tags`)
+- Push the tag to GitHub (`git push --tags`). The draft PR can be closed (and the branch deleted) at this point.
 - Make a PR against the `gh-pages` branch with documentation for the release, following the [[instructions|How to build documentation]]. Merge that PR once reviewed.
 - Edit the release page on GitHub.
 - Once you press "publish" on the release page, wheels should automatically be built and uploaded to PyPI.
