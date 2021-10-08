@@ -25,7 +25,7 @@ At this point, all the hard work should be done: the main branch should contain 
 
 ## Release
 
-The next set of steps is more-or-less mechanical.
+The next set of steps is more or less mechanical.
 
 - Double check that the changelog is up to date, and has the correct release date.
 - Double check that your local checkout is up to date with respect to the GitHub remote, and that you're on the latest commit on the main branch.
