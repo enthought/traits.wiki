@@ -21,15 +21,15 @@ This page outlines the procedure for making a feature release (for example, rele
     $ git shortlog 6.1.1..HEAD -ns --group=author --group=trailer:co-authored-by
     ```
 
-At this point, all the hard work should be done: the master branch should contain all the content that's destined for the release.
+At this point, all the hard work should be done: the main branch should contain all the content that's destined for the release.
 
 ## Release
 
 The next set of steps is more-or-less mechanical.
 
 - Double check that the changelog is up to date, and has the correct release date.
-- Double check that your local checkout is up to date with respect to the GitHub remote, and that you're on the latest commit on main/master.
-- Make a PR against the `master` branch to bump the version number in `setup.py` for continued development towards the next feature release. Note that `IS_RELEASED` will be `False` in the master branch, and it should stay `False`. Typically, only the value for `MINOR` will need to be changed. Merge that PR (after the usual review and approval).
+- Double check that your local checkout is up to date with respect to the GitHub remote, and that you're on the latest commit on the main branch.
+- Make a PR against the main branch to bump the version number in `setup.py` for continued development towards the next feature release. Note that `IS_RELEASED` will be `False` in the main branch, and it should stay `False`. Typically, only the value for `MINOR` will need to be changed. Merge that PR (after the usual review and approval).
 - From the commit immediately _preceding_ the version number bump in the PR in the previous step, create a new branch with name of the form `maint/<major.minor>`. We'll use this branch for the release and subsequent bugfix releases. Note that any branch name starting with `maint/` automatically has branch protections applied, so all changes to the release branch will need to go through a PR.
   ```
   $ git checkout HEAD~1
