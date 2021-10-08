@@ -31,7 +31,7 @@ This pages describes the process for building documentation for a new or existin
   html$ python -m http.server
   Serving HTTP on :: port 8000 (http://[::]:8000/) ...
   ```
-  Now navigate to `http://localhost:8000/` in a browser window to browse the documentation. If you can, it's worth turning on JavaScript console warnings while you browse. Once you're happy, do a Ctrl-C to quit the server process.
+  Now navigate to `http://localhost:8000/` in a browser window to browse the documentation. If you can, it's worth turning on JavaScript console warnings while you browse. Once you're happy, do a Ctrl-C to quit the server process, and return to the repository root directory.
   ```
   ^C
   Keyboard interrupt received, exiting.
