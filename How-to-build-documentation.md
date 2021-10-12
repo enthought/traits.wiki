@@ -38,7 +38,7 @@ This pages describes the process for building documentation for a new or existin
   html$ cd ../../..
   ```
 
-* Check out the `gh-pages` branch, and create a new branch for the documentation updates. Note that this will bring in the built documentation as uncommitted changes.
+* Check out the `gh-pages` branch, make sure it's up to date, and create a new branch for the documentation updates. Note that this will bring in the built documentation as uncommitted changes.
   ```
   traits$ git checkout gh-pages
   traits$ git checkout -b gh-pages-update
@@ -57,7 +57,7 @@ This pages describes the process for building documentation for a new or existin
 * For a new feature release, move the existing documentation for the old release into a subdirectory with name `<major>.<minor>` (e.g., `5.2`). For a minor documentation update, delete the existing files in the top-level directory (but not `docs`, and not directories corresponding to older releases):
   ```
   traits$ rm *
-  traits$ rm -r traits_api_reference traits_user_manual _*
+  traits$ rm -r traits_api_reference traits_user_manual traits_tutorial _*
   ```
 
 * Move the newly-built documentation from `docs` to the top level of the repository:
