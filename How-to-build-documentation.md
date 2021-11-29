@@ -66,6 +66,8 @@ This pages describes the process for building documentation for a new or existin
   traits$ rm -r docs/
   ```
 
+* Update the contents of the `.currentversion` file if necessary. (It should only need updating for new feature releases, not for minor updates.)
+
 * Commit the changes, and make a pull request; be sure to specify `gh-pages` as the target branch for that pull request.
   
   
