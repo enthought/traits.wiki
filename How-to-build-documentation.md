@@ -7,16 +7,25 @@ This pages describes the process for building documentation for a new or existin
   traits$ git clean -ffxd
   ```
 
-* Build the development environment:
+* Create and activate a Python 3 venv:
 
   ```
-  traits$ python etstool.py install
+  traits$ python3.10 -m venv .venv && source .venv/bin/activate
   ```
 
-* Build the documentation:
+* Install Traits, along with documentation dependencies:
+
   ```
-  traits$ python etstool.py docs
+  python -m pip install ".[docs]"
   ```
+
+* Build the HTML documentation from the `docs` directory:
+
+  ```
+  cd docs
+  python -m sphinx -b html -W source build
+  ```
+
   You should see lots of output ending with something like this:
   ```
   build succeeded.
@@ -27,7 +36,7 @@ This pages describes the process for building documentation for a new or existin
 * Test the built documentation locally. If you try to view the files directly in a browser (with the `file://` protocol), you may run into CORS policy warnings when searching. For example, under Chrome, I see warnings with a message resembling "Cross origin requests are only supported for protocol schemes: http, data, chrome, chrome-extension, https.". Instead, you can set up a local server:
 
   ```
-  traits$ cd docs/build/html/
+  traits$ cd build
   html$ python -m http.server
   Serving HTTP on :: port 8000 (http://[::]:8000/) ...
   ```
@@ -35,7 +44,7 @@ This pages describes the process for building documentation for a new or existin
   ```
   ^C
   Keyboard interrupt received, exiting.
-  html$ cd ../../..
+  html$ cd ../..
   ```
 
 * Check out the `gh-pages` branch, make sure it's up to date, and create a new branch for the documentation updates. Note that this will bring in the built documentation as uncommitted changes.
@@ -43,7 +52,7 @@ This pages describes the process for building documentation for a new or existin
   traits$ git checkout gh-pages
   traits$ git checkout -b gh-pages-update
   ```
-  A `git` status should now show the `docs` directory containing the new documentation.
+  A `git` status should now show the `docs` directory containing the new documentation (under `docs/build`):
   ```
   traits$ git status
   On branch gh-pages-update
@@ -62,7 +71,7 @@ This pages describes the process for building documentation for a new or existin
 
 * Move the newly-built documentation from `docs` to the top level of the repository:
   ```
-  traits$ mv -i docs/build/html/* .
+  traits$ mv -i docs/build/* .
   traits$ rm -r docs/
   ```
 
