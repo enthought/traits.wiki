@@ -24,6 +24,8 @@ This page outlines the procedure for making a feature release (for example, rele
   - All tests pass.
   - The documentation builds properly, and there aren't obvious issues with the documentation pages.
   - The ETS demo contributions work.
+  - The wheel build workflow works (you can run this manually on a given branch, in which case it
+    will build wheels but not attempt to upload them).
 
 At this point, all the hard work should be done: the main branch should contain all the content that's destined for the release.
 
